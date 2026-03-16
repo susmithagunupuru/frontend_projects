@@ -1,0 +1,550 @@
+/* ================================================
+   style.css — Cute Number Guessing Game
+   Pastel glassmorphism + floating emoji animations
+================================================ */
+
+/* ── CSS Variables ── */
+:root {
+  --pink:      #ff8fab;
+  --lavender:  #c9b8ff;
+  --blue:      #a8d8ff;
+  --mint:      #a8f0d8;
+  --yellow:    #ffe08a;
+  --peach:     #ffcba4;
+  --text:      #5a3f6e;
+  --text-soft: #9b7ab8;
+}
+
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Body: animated pastel gradient background ── */
+body {
+  min-height: 100vh;
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(
+    135deg,
+    #ffd6e8 0%,
+    #e8d6ff 25%,
+    #d6eeff 50%,
+    #d6ffe8 75%,
+    #fff3d6 100%
+  );
+  background-size: 400% 400%;
+  animation: bgShift 12s ease infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  padding: 20px;
+}
+
+/* Slowly shifts the background gradient */
+@keyframes bgShift {
+  0%,100% { background-position: 0%   50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+/* ================================================
+   FLOATING BACKGROUND EMOJIS
+================================================ */
+
+/* Full-screen fixed layer behind everything */
+.floaters {
+  position: fixed;
+  inset: 0;
+  pointer-events: none; /* don't block clicks */
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* Each individual floating emoji */
+.floater {
+  position: absolute;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  animation: floatUp linear infinite;
+  opacity: 0.55;
+  filter: blur(0.3px);
+  user-select: none;
+}
+
+/* Emoji rises from bottom to top and rotates */
+@keyframes floatUp {
+  0%   { transform: translateY(110vh) rotate(0deg);   opacity: 0;    }
+  10%  { opacity: 0.55; }
+  90%  { opacity: 0.55; }
+  100% { transform: translateY(-15vh) rotate(360deg); opacity: 0;    }
+}
+
+/* Stagger each floater's horizontal position, speed, and start delay */
+.floater:nth-child(1)  { left: 5%;   animation-duration: 9s;  animation-delay: 0s;   }
+.floater:nth-child(2)  { left: 13%;  animation-duration: 12s; animation-delay: 1.5s; }
+.floater:nth-child(3)  { left: 22%;  animation-duration: 8s;  animation-delay: 3s;   }
+.floater:nth-child(4)  { left: 34%;  animation-duration: 14s; animation-delay: 0.5s; }
+.floater:nth-child(5)  { left: 45%;  animation-duration: 10s; animation-delay: 2s;   }
+.floater:nth-child(6)  { left: 56%;  animation-duration: 11s; animation-delay: 4s;   }
+.floater:nth-child(7)  { left: 66%;  animation-duration: 7s;  animation-delay: 1s;   }
+.floater:nth-child(8)  { left: 75%;  animation-duration: 13s; animation-delay: 2.5s; }
+.floater:nth-child(9)  { left: 84%;  animation-duration: 9s;  animation-delay: 0.8s; }
+.floater:nth-child(10) { left: 93%;  animation-duration: 11s; animation-delay: 3.5s; }
+.floater:nth-child(11) { left: 8%;   animation-duration: 15s; animation-delay: 5s;   }
+.floater:nth-child(12) { left: 50%;  animation-duration: 8s;  animation-delay: 6s;   }
+
+/* ================================================
+   MAIN GLASS CARD
+================================================ */
+.card {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 460px;
+
+  /* Glassmorphism effect */
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(24px) saturate(1.6);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+
+  border-radius: 32px;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    0 8px 32px rgba(180, 130, 220, 0.18),
+    0 2px 8px  rgba(255, 180, 200, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  padding: 36px 32px 32px;
+
+  /* Card entrance animation */
+  animation: cardPop 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes cardPop {
+  from { opacity: 0; transform: scale(0.85) translateY(30px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0);    }
+}
+
+/* ── Title section ── */
+.title-wrap {
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+/* Big bouncing bear emoji at the top */
+.title-emoji {
+  font-size: 3rem;
+  display: block;
+  animation: bounce 2.2s ease infinite;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0)    rotate(-4deg); }
+  50%       { transform: translateY(-12px) rotate(4deg); }
+}
+
+/* Gradient headline text */
+h1 {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  line-height: 1.2;
+  background: linear-gradient(135deg, #e060a0, #9060d0, #4090e0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  color: var(--text-soft);
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+/* ── Range pill ── */
+.range-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 18px auto 0;
+  width: fit-content;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1.5px solid rgba(200, 170, 240, 0.5);
+  border-radius: 50px;
+  padding: 6px 18px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
+.range-pill span {
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+/* ── Attempts badge ── */
+.attempts-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+.attempts-badge {
+  background: linear-gradient(135deg, var(--lavender), var(--pink));
+  color: white;
+  font-family: 'Fredoka One', cursive;
+  font-size: 1rem;
+  padding: 7px 22px;
+  border-radius: 50px;
+  box-shadow: 0 4px 14px rgba(180, 120, 220, 0.3);
+  letter-spacing: 0.02em;
+}
+
+/* Pop animation triggered by JS on each guess */
+.attempts-badge.pop {
+  animation: badgePop 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes badgePop {
+  0%   { transform: scale(1);    }
+  50%  { transform: scale(1.25); }
+  100% { transform: scale(1);    }
+}
+
+/* ================================================
+   INPUT + BUTTONS
+================================================ */
+.input-section {
+  margin-top: 24px;
+}
+
+/* Number input + Guess button sit side by side */
+.input-wrap {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+/* Number input field */
+input[type="number"] {
+  flex: 1;
+  padding: 14px 18px;
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.5rem;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.65);
+  border: 2.5px solid rgba(200, 170, 240, 0.55);
+  border-radius: 18px;
+  outline: none;
+  text-align: center;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+  box-shadow: 0 2px 12px rgba(180, 130, 220, 0.1);
+  /* Hide browser spinner arrows */
+  -moz-appearance: textfield;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+input[type="number"]:focus {
+  border-color: var(--lavender);
+  box-shadow: 0 0 0 4px rgba(180, 140, 255, 0.18), 0 2px 12px rgba(180, 130, 220, 0.15);
+  transform: scale(1.02);
+}
+
+/* ── Base button styles ── */
+.btn {
+  padding: 14px 22px;
+  border: none;
+  border-radius: 18px;
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle gloss overlay on hover */
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0);
+  transition: background 0.15s;
+  border-radius: inherit;
+}
+
+.btn:hover         { transform: translateY(-3px) scale(1.04); }
+.btn:hover::after  { background: rgba(255, 255, 255, 0.15);   }
+.btn:active        { transform: translateY(1px)  scale(0.97); }
+
+/* Purple-pink gradient Guess button */
+.btn-guess {
+  background: linear-gradient(135deg, #d090ff, #ff80b0);
+  color: white;
+  box-shadow: 0 5px 20px rgba(200, 100, 220, 0.35);
+  flex-shrink: 0;
+}
+
+/* Mint-blue Hint button */
+.btn-hint {
+  width: 100%;
+  margin-top: 10px;
+  background: linear-gradient(135deg, #a8f0d8, #a8d8ff);
+  color: var(--text);
+  box-shadow: 0 4px 16px rgba(120, 200, 220, 0.25);
+  font-size: 0.95rem;
+}
+
+/* Yellow-peach Restart button */
+.btn-restart {
+  width: 100%;
+  margin-top: 10px;
+  background: linear-gradient(135deg, #ffe08a, #ffcba4);
+  color: var(--text);
+  box-shadow: 0 4px 16px rgba(240, 180, 100, 0.25);
+  font-size: 1rem;
+}
+
+/* ================================================
+   FEEDBACK MESSAGE BOX
+================================================ */
+.feedback-box {
+  margin-top: 20px;
+  min-height: 88px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 18px;
+  text-align: center;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Large feedback emoji */
+.feedback-emoji {
+  font-size: 2.2rem;
+  line-height: 1;
+  margin-bottom: 4px;
+  display: block;
+  animation: emojiPop 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes emojiPop {
+  from { transform: scale(0) rotate(-20deg); opacity: 0; }
+  to   { transform: scale(1) rotate(0deg);   opacity: 1; }
+}
+
+/* Message text beneath the emoji */
+.feedback-text {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  animation: fadeSlideIn 0.35s ease;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+/* Coloured borders and tints for each state */
+.feedback-box.too-high  { border-color: rgba(255, 140, 140, 0.6); background: rgba(255, 220, 220, 0.45); }
+.feedback-box.too-low   { border-color: rgba(140, 180, 255, 0.6); background: rgba(210, 230, 255, 0.45); }
+.feedback-box.correct   { border-color: rgba(140, 230, 170, 0.7); background: rgba(200, 255, 220, 0.45); }
+.feedback-box.hint-show { border-color: rgba(200, 180, 255, 0.6); background: rgba(230, 220, 255, 0.45); }
+
+/* ================================================
+   SHAKE ANIMATION (wrong guess)
+================================================ */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  18%       { transform: translateX(-10px) rotate(-2deg); }
+  36%       { transform: translateX(10px)  rotate(2deg);  }
+  54%       { transform: translateX(-7px)  rotate(-1deg); }
+  72%       { transform: translateX(7px)   rotate(1deg);  }
+  90%       { transform: translateX(-3px); }
+}
+
+.shake {
+  animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+/* ================================================
+   CONFETTI (injected by JS on win)
+================================================ */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  overflow: hidden;
+}
+
+/* Each confetti piece falls from top */
+.confetti-piece {
+  position: absolute;
+  top: -20px;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+  0%   { transform: translateY(0)     rotate(0deg)   scale(1);   opacity: 1; }
+  80%  { opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg) scale(0.5); opacity: 0; }
+}
+
+/* ================================================
+   WIN OVERLAY
+================================================ */
+
+/* Full-screen blurred backdrop */
+.win-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 500;
+  background: rgba(240, 210, 255, 0.25);
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.4s ease;
+  cursor: pointer; /* clicking backdrop closes overlay */
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Centered win message card */
+.win-card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px);
+  border: 2.5px solid rgba(255, 255, 255, 0.9);
+  border-radius: 32px;
+  padding: 40px 44px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(180, 120, 220, 0.25);
+  animation: winCardPop 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  max-width: 340px;
+  margin: 20px;
+}
+
+@keyframes winCardPop {
+  from { transform: scale(0.5) rotate(-8deg); opacity: 0; }
+  to   { transform: scale(1)   rotate(0deg);  opacity: 1; }
+}
+
+/* Wiggling emoji row at top of win card */
+.win-emoji-row {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  animation: wiggle 1s ease infinite;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-5deg); }
+  50%       { transform: rotate(5deg);  }
+}
+
+/* Win headline with gradient text */
+.win-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 2rem;
+  background: linear-gradient(135deg, #e060a0, #9060d0, #4090e0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+}
+
+.win-sub {
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* Play Again button inside win card */
+.btn-play-again {
+  background: linear-gradient(135deg, #d090ff, #ff80b0);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 12px 32px;
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(200, 100, 220, 0.4);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn-play-again:hover {
+  transform: translateY(-3px) scale(1.06);
+  box-shadow: 0 10px 28px rgba(200, 100, 220, 0.5);
+}
+
+/* ================================================
+   GUESS HISTORY STRIP
+================================================ */
+.history-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+  justify-content: center;
+  min-height: 28px;
+}
+
+/* Each past guess shown as a tiny coloured pill */
+.history-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 50px;
+  animation: pillPop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes pillPop {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* Red pill for guesses that were too high */
+.history-pill.high {
+  background: rgba(255, 160, 160, 0.35);
+  color: #c0405a;
+  border: 1.5px solid rgba(255, 140, 140, 0.5);
+}
+
+/* Blue pill for guesses that were too low */
+.history-pill.low {
+  background: rgba(160, 190, 255, 0.35);
+  color: #4060c0;
+  border: 1.5px solid rgba(140, 170, 255, 0.5);
+}
+
+/* ================================================
+   RESPONSIVE — mobile tweaks
+================================================ */
+@media (max-width: 480px) {
+  .card        { padding: 26px 20px 24px; border-radius: 26px; }
+  .input-wrap  { flex-direction: column; }
+  .btn-guess   { width: 100%; }
+  .win-card    { padding: 28px 24px; }
+}

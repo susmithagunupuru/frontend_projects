@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Guess the Number, Cutie! 💖</title>
+
+  <!-- Google Fonts: Fredoka One (headings) + Nunito (body text) -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- External stylesheet -->
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ================================================
+       FLOATING BACKGROUND EMOJIS
+       Positions & speeds are controlled in style.css
+       via nth-child selectors
+  ================================================ -->
+  <div class="floaters">
+    <div class="floater">🌸</div>
+    <div class="floater">✨</div>
+    <div class="floater">🐰</div>
+    <div class="floater">💖</div>
+    <div class="floater">🌈</div>
+    <div class="floater">🍭</div>
+    <div class="floater">🦋</div>
+    <div class="floater">🌟</div>
+    <div class="floater">🐻</div>
+    <div class="floater">🍬</div>
+    <div class="floater">💫</div>
+    <div class="floater">🎀</div>
+  </div>
+
+  <!-- Confetti pieces are injected here by JS when the player wins -->
+  <div class="confetti-container" id="confettiContainer"></div>
+
+  <!-- ================================================
+       MAIN GLASSMORPHISM CARD
+  ================================================ -->
+  <div class="card" id="card">
+
+    <!-- Title section -->
+    <div class="title-wrap">
+      <span class="title-emoji" id="titleEmoji">🐻</span>
+      <h1>Guess the Number, Cutie!</h1>
+      <p class="subtitle">I'm thinking of something between 1 and 100... 🤔💭</p>
+    </div>
+
+    <!-- Pill showing the valid range -->
+    <div class="range-pill">
+      🎯 Range: <span>1</span> — <span>100</span>
+    </div>
+
+    <!-- Attempts counter (updates & pops on each guess) -->
+    <div class="attempts-row">
+      <div class="attempts-badge" id="attemptsBadge">Tries: 0 🧠</div>
+    </div>
+
+    <!-- Input + action buttons -->
+    <div class="input-section">
+
+      <!-- Number input field + Guess button side by side -->
+      <div class="input-wrap">
+        <input
+          type="number"
+          id="guessInput"
+          placeholder="Type a number..."
+          min="1"
+          max="100"
+          autocomplete="off"
+        />
+        <button class="btn btn-guess" onclick="submitGuess()">Guess 💌</button>
+      </div>
+
+      <!-- Hint button: reveals even/odd, range, or divisibility clue -->
+      <button class="btn btn-hint" onclick="showHint()">🔍 Give me a hint, bestie!</button>
+
+      <!-- Restart button: starts a fresh game -->
+      <button class="btn btn-restart" onclick="restartGame()">🔄 New Game</button>
+
+    </div>
+
+    <!-- Feedback box: shows "too high / too low / correct" messages -->
+    <div class="feedback-box" id="feedbackBox">
+      <span class="feedback-emoji" id="feedbackEmoji">🎮</span>
+      <span class="feedback-text"  id="feedbackText">Enter your first guess and let's gooo! ✨</span>
+    </div>
+
+    <!-- History strip: small pills showing past guesses with ↑ or ↓ -->
+    <div class="history-strip" id="historyStrip"></div>
+
+  </div><!-- /.card -->
+
+  <!-- ================================================
+       WIN OVERLAY
+       Hidden by default. JS shows it when player wins.
+       Clicking the backdrop closes it.
+  ================================================ -->
+  <div class="win-overlay" id="winOverlay" style="display:none;" onclick="closeWinOverlay()">
+    <div class="win-card" onclick="event.stopPropagation()">
+      <div class="win-emoji-row">🎉🐻🎉</div>
+      <div class="win-title" id="winTitle">You got it!!</div>
+      <div class="win-sub"   id="winSub">Loading...</div>
+      <button class="btn-play-again" onclick="restartGame()">Play Again 🌸</button>
+    </div>
+  </div>
+
+  <!-- External JavaScript (loaded last so the DOM is fully ready) -->
+  <script src="script.js"></script>
+
+</body>
+</html>

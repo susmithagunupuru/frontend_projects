@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My Cute Productivity Hub 💖✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- Floating emojis container -->
+<div id="floaties"></div>
+
+<div class="wrapper">
+
+  <!-- Top bar: Dark/Light toggle -->
+  <div class="top-bar">
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌙 Dark Mode</button>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <h1>My Cute Productivity Hub 💖✨</h1>
+    <p class="tagline">Stay cute, stay productive! 🌸</p>
+  </header>
+
+  <!-- Stats + Progress Bar -->
+  <div class="glass">
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-num" id="statTotal">0</div>
+        <div class="stat-label">📋 Total</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="statDone">0</div>
+        <div class="stat-label">✅ Done</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="statPending">0</div>
+        <div class="stat-label">⏳ Pending</div>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>Progress</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Task Form -->
+  <div class="glass">
+    <div class="form-grid">
+      <div class="form-title">
+        <input type="text" id="taskInput" placeholder="✏️ What do you want to do?" maxlength="120" />
+      </div>
+      <select id="prioritySelect">
+        <option value="low">🌿 Low Priority</option>
+        <option value="medium" selected>🌼 Medium Priority</option>
+        <option value="high">🔥 High Priority</option>
+      </select>
+      <input type="date" id="dueDateInput" />
+      <button class="btn-add form-title" onclick="addTask()">✨ Add Task</button>
+    </div>
+  </div>
+
+  <!-- Search, Filter & Sort Toolbar -->
+  <div class="glass" style="padding:1rem 1.4rem;">
+    <div class="toolbar">
+      <div class="search-wrap">
+        <span class="search-icon">🔎</span>
+        <input type="text" id="searchInput" placeholder="Search tasks..." oninput="renderTasks()" />
+      </div>
+      <div class="filter-btns" id="filterBtns">
+        <button class="filter-btn active" data-filter="all"       onclick="setFilter('all')">All</button>
+        <button class="filter-btn"        data-filter="pending"   onclick="setFilter('pending')">Pending</button>
+        <button class="filter-btn"        data-filter="completed" onclick="setFilter('completed')">Done</button>
+      </div>
+      <select class="sort-select" id="sortSelect" onchange="renderTasks()">
+        <option value="default">↕ Default</option>
+        <option value="date">📅 By Date</option>
+        <option value="priority">🔥 By Priority</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Task List -->
+  <div class="glass">
+    <div class="tasks-header">
+      <div class="tasks-title">📝 My Tasks</div>
+      <button class="btn-clear" onclick="clearAll()">🗑️ Clear All</button>
+    </div>
+    <div id="taskList"></div>
+  </div>
+
+</div><!-- /.wrapper -->
+
+<!-- Toast notification -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

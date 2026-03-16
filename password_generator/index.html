@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VaultForge — Password Generator & Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background layers -->
+  <div class="bg-noise" aria-hidden="true"></div>
+  <div class="bg-blob blob-1" aria-hidden="true"></div>
+  <div class="bg-blob blob-2" aria-hidden="true"></div>
+  <div class="bg-blob blob-3" aria-hidden="true"></div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- App wrapper -->
+  <div class="app">
+
+    <!-- ===== HEADER ===== -->
+    <header class="app-header">
+      <div class="logo">
+        <span class="logo-icon">🔒</span>
+        <span class="logo-text">VaultForge</span>
+      </div>
+      <p class="tagline">Generate. Customize. Manage.</p>
+    </header>
+
+    <!-- ===== MAIN GRID ===== -->
+    <div class="main-grid">
+
+      <!-- LEFT COLUMN -->
+      <div class="col-left">
+
+        <!-- Generator Card -->
+        <section class="card" id="generatorCard">
+          <div class="card-header">
+            <h2><span class="card-icon">⚡</span> Generator</h2>
+          </div>
+
+          <!-- Keyword input -->
+          <div class="field-group">
+            <label for="keywordInput" class="field-label">Keyword / Name <span class="field-hint">(optional)</span></label>
+            <input type="text" id="keywordInput" class="field-input" placeholder="e.g. gmail, bank, netflix…" maxlength="20" autocomplete="off" />
+            <p class="field-sub">Blends your keyword into the password</p>
+          </div>
+
+          <!-- Length slider -->
+          <div class="field-group">
+            <div class="label-row">
+              <label for="lengthSlider" class="field-label">Length</label>
+              <span class="length-badge" id="lengthDisplay">16</span>
+            </div>
+            <input type="range" id="lengthSlider" class="slider" min="6" max="20" value="16" />
+            <div class="slider-bounds"><span>6</span><span>20</span></div>
+          </div>
+
+          <!-- Character options -->
+          <div class="field-group">
+            <label class="field-label">Character Types</label>
+            <div class="options-grid">
+              <label class="opt-chip" id="chip-upper">
+                <input type="checkbox" id="optUpper" checked />
+                <span class="chip-label">A–Z</span>
+                <span class="chip-name">Uppercase</span>
+              </label>
+              <label class="opt-chip" id="chip-lower">
+                <input type="checkbox" id="optLower" checked />
+                <span class="chip-label">a–z</span>
+                <span class="chip-name">Lowercase</span>
+              </label>
+              <label class="opt-chip" id="chip-num">
+                <input type="checkbox" id="optNumbers" checked />
+                <span class="chip-label">0–9</span>
+                <span class="chip-name">Numbers</span>
+              </label>
+              <label class="opt-chip" id="chip-sym">
+                <input type="checkbox" id="optSymbols" />
+                <span class="chip-label">!@#</span>
+                <span class="chip-name">Symbols</span>
+              </label>
+            </div>
+            <p class="warn-text hidden" id="optWarn">⚠ Select at least one type</p>
+          </div>
+
+          <!-- Generate button -->
+          <button class="btn btn-primary btn-generate" id="generateBtn">
+            <span>Generate Password</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+          </button>
+        </section>
+
+        <!-- Output Card -->
+        <section class="card" id="outputCard">
+          <div class="card-header">
+            <h2><span class="card-icon">🔑</span> Your Password</h2>
+          </div>
+
+          <!-- Password display -->
+          <div class="pw-display-wrap">
+            <input
+              type="password"
+              id="pwDisplay"
+              class="pw-display"
+              readonly
+              placeholder="Password appears here…"
+              aria-label="Generated password"
+            />
+            <div class="pw-actions">
+              <button class="icon-btn" id="toggleVisBtn" title="Show / Hide" aria-label="Toggle password visibility">
+                <svg id="eyeIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+              <button class="icon-btn" id="copyBtn" title="Copy to clipboard" aria-label="Copy password">
+                <svg id="copyIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Strength meter -->
+          <div class="strength-wrap">
+            <div class="strength-track">
+              <div class="strength-fill" id="strengthFill"></div>
+            </div>
+            <span class="strength-label" id="strengthLabel">—</span>
+          </div>
+
+          <!-- Save section -->
+          <div class="save-section">
+            <div class="field-group mb0">
+              <label for="purposeInput" class="field-label">Save as…</label>
+              <div class="save-row">
+                <input type="text" id="purposeInput" class="field-input" placeholder="Gmail, Bank, Instagram…" maxlength="40" autocomplete="off" />
+                <button class="btn btn-save" id="saveBtn" title="Save password">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                  Save
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div><!-- /col-left -->
+
+      <!-- RIGHT COLUMN — History -->
+      <div class="col-right">
+        <section class="card card-history" id="historyCard">
+          <div class="card-header history-header">
+            <h2><span class="card-icon">🗂</span> Vault <span class="history-count-badge" id="historyCount">0</span></h2>
+            <button class="btn btn-danger btn-sm" id="clearAllBtn" title="Clear all saved passwords">Clear All</button>
+          </div>
+
+          <!-- Search -->
+          <div class="search-wrap">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="searchInput" class="field-input search-input" placeholder="Search vault…" autocomplete="off" />
+          </div>
+
+          <!-- Table container -->
+          <div class="table-container">
+            <table class="history-table" id="historyTable">
+              <thead>
+                <tr>
+                  <th>Purpose</th>
+                  <th>Password</th>
+                  <th>Date</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="historyBody">
+                <!-- Rows injected by JS -->
+              </tbody>
+            </table>
+            <!-- Empty state -->
+            <div class="empty-state hidden" id="emptyState">
+              <span class="empty-icon">🔐</span>
+              <p>Your vault is empty</p>
+              <span>Save a password to get started</span>
+            </div>
+          </div>
+
+        </section>
+      </div><!-- /col-right -->
+
+    </div><!-- /main-grid -->
+
+    <footer class="app-footer">
+      Passwords are stored locally in your browser — never sent anywhere.
+    </footer>
+
+  </div><!-- /app -->
+
+  <script src="script.js"></script>
+</body>
+</html>

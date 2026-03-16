@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Scientific Calculator</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="calc" id="calc">
+
+    <!-- Header: title + DEG/RAD toggle -->
+    <div class="header">
+      <span class="title">Scientific Calc</span>
+      <div class="toggle">
+        <button id="btnDeg" class="on" onclick="setAngle('DEG')">DEG</button>
+        <button id="btnRad"            onclick="setAngle('RAD')">RAD</button>
+      </div>
+    </div>
+
+    <!-- Display area -->
+    <div class="display">
+      <div id="expr"></div>    <!-- small line: shows expression like "2*4 =" -->
+      <div id="result">0</div> <!-- big number: current input or result -->
+    </div>
+
+    <!-- Button Grid (4 columns) -->
+    <div class="buttons">
+
+      <!-- Row 1: Trig functions + log -->
+      <button class="btn s" onclick="inp('sin(')">sin</button>
+      <button class="btn s" onclick="inp('cos(')">cos</button>
+      <button class="btn s" onclick="inp('tan(')">tan</button>
+      <button class="btn s" onclick="inp('log(')">log</button>
+
+      <!-- Row 2: sqrt, power, pi, open paren -->
+      <button class="btn s" onclick="inp('sqrt(')">√</button>
+      <button class="btn o" onclick="inp('^')">x^y</button>
+      <button class="btn s" onclick="inp('π')">π</button>
+      <button class="btn p" onclick="inp('(')">(</button>
+
+      <!-- Row 3: Clear, Backspace, close paren, percent -->
+      <button class="btn u" onclick="clr()">C</button>
+      <button class="btn u" onclick="del()">⌫</button>
+      <button class="btn p" onclick="inp(')')">)</button>
+      <button class="btn o" onclick="inp('%')">%</button>
+
+      <!-- Row 4: 7 8 9 divide -->
+      <button class="btn n" onclick="inp('7')">7</button>
+      <button class="btn n" onclick="inp('8')">8</button>
+      <button class="btn n" onclick="inp('9')">9</button>
+      <button class="btn o" onclick="inp('/')">÷</button>
+
+      <!-- Row 5: 4 5 6 multiply -->
+      <button class="btn n" onclick="inp('4')">4</button>
+      <button class="btn n" onclick="inp('5')">5</button>
+      <button class="btn n" onclick="inp('6')">6</button>
+      <button class="btn o" onclick="inp('*')">×</button>
+
+      <!-- Row 6: 1 2 3 minus -->
+      <button class="btn n" onclick="inp('1')">1</button>
+      <button class="btn n" onclick="inp('2')">2</button>
+      <button class="btn n" onclick="inp('3')">3</button>
+      <button class="btn o" onclick="inp('-')">−</button>
+
+      <!-- Row 7: 0 decimal plus equals -->
+      <button class="btn n" onclick="inp('0')">0</button>
+      <button class="btn n" onclick="inp('.')">.</button>
+      <button class="btn o" onclick="inp('+')">+</button>
+      <button class="btn e" onclick="calc()">=</button>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      ⌨ keyboard ready &nbsp;·&nbsp; <span id="modeLabel">DEG</span> mode
+    </div>
+
+  </div>
+
+  <!-- External JavaScript (loaded last so DOM is ready) -->
+  <script src="script.js"></script>
+
+</body>
+</html>
